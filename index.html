@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelArchive — Vintage Software &amp; Digital Culture Museum</title>
+  <style>
+    :root {
+      --primary: #e91d2a;
+      --on-primary: #ffffff;
+      --canvas: #ffffff;
+      --surface: #ffffff;
+      --ink: #000000;
+      --frame-ink: #000000;
+      --yellow-sticker: #fcc20f;
+      --purple-stripe: #6a26a4;
+      --link: #0000ee;
+      --tint-olive: #8e8a25;
+      --tint-sage: #b3bd95;
+      --tint-salmon: #d77a7a;
+      --tint-peach: #e6915d;
+      --tint-lime: #c0d4a7;
+      --tint-sky: #9ab6c8;
+      --tint-steel: #a5b8c0;
+      --tint-periwinkle: #8c9ae0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink);
+      background: #c0c0c0;
+      min-height: 100vh;
+    }
+
+    a { color: var(--link); }
+    a:visited { color: #551a8b; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+    /* Black page frame */
+    .page-frame {
+      background: var(--frame-ink);
+      padding: 8px;
+      min-height: 100vh;
+    }
+    .page-inner {
+      background: var(--canvas);
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: calc(100vh - 16px);
+    }
+
+    /* Top banner */
+    .top-banner {
+      background: var(--frame-ink);
+      color: var(--canvas);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-banner-text h1 {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .top-banner-text p {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12px;
+      color: #cccccc;
+    }
+    .top-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .phone-callout {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .buy-sticker {
+      background: var(--yellow-sticker);
+      color: var(--ink);
+      border: 2px solid var(--frame-ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      text-transform: uppercase;
+      box-shadow: 2px 2px 0 #000;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .buy-sticker .purple {
+      background: var(--purple-stripe);
+      color: #fff;
+      padding: 0 3px;
+      margin: 0 2px;
+    }
+
+    /* Layout */
+    .main-layout {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .left-rail {
+      display: table-cell;
+      width: 28%;
+      vertical-align: top;
+      border-right: 1px solid var(--frame-ink);
+      padding: 0;
+    }
+    .right-col {
+      display: table-cell;
+      width: 72%;
+      vertical-align: top;
+      padding: 0;
+    }
+
+    /* CTA red block */
+    .cta-block-red {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 1px solid var(--frame-ink);
+      padding: 16px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .cta-block-red strong {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .cta-block-red a {
+      color: var(--yellow-sticker);
+      font-weight: 700;
+    }
+
+    /* Icon nav grid */
+    .icon-nav {
+      padding: 8px;
+      background: var(--canvas);
+    }
+    .icon-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .icon-nav a {
+      display: block;
+      text-align: center;
+      padding: 8px 4px;
+      border: 1px solid var(--frame-ink);
+      background: #f0f0f0;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .icon-nav a .ico {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    /* Section eyebrows */
+    .section-eyebrow {
+      font-family: "Arial Black", "Helvetica Black", Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.0;
+      text-transform: uppercase;
+      padding: 24px 16px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--frame-ink);
+    }
+    .eyebrow-olive { background: var(--tint-olive); }
+    .eyebrow-salmon { background: var(--tint-salmon); }
+    .eyebrow-sky { background: var(--tint-sky); }
+    .eyebrow-periwinkle { background: var(--tint-periwinkle); }
+
+    /* Ribbon cards */
+    .ribbon {
+      border-bottom: 1px solid var(--frame-ink);
+      position: relative;
+    }
+    .ribbon-title {
+      background: var(--canvas);
+      color: var(--ink);
+      border-bottom: 1px solid var(--frame-ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-transform: uppercase;
+      padding: 6px 12px;
+    }
+    .ribbon-body {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ribbon-copy {
+      display: table-cell;
+      vertical-align: top;
+      padding: 12px 16px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--ink);
+      width: 72%;
+    }
+    .ribbon-copy p { margin-bottom: 8px; }
+    .ribbon-copy a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+    .ribbon-photo {
+      display: table-cell;
+      vertical-align: middle;
+      width: 28%;
+      padding: 8px;
+      text-align: center;
+    }
+    .photo-box {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--frame-ink);
+      box-shadow: 3px 3px 0 #000;
+      background: #ddd;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+      padding: 8px 4px;
+      color: var(--ink);
+    }
+    .body-sage { background: var(--tint-sage); }
+    .body-salmon { background: var(--tint-salmon); }
+    .body-peach { background: var(--tint-peach); }
+    .body-lime { background: var(--tint-lime); }
+    .body-sky { background: var(--tint-sky); }
+    .body-steel { background: var(--tint-steel); }
+    .body-periwinkle { background: var(--tint-periwinkle); }
+
+    /* NEW sticker */
+    .new-sticker {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      background: var(--yellow-sticker);
+      color: var(--ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border: 2px solid var(--frame-ink);
+      box-shadow: 2px 2px 0 #000;
+      transform: rotate(12deg);
+      z-index: 2;
+      text-transform: uppercase;
+    }
+
+    /* Awards seals row */
+    .awards-band {
+      padding: 16px;
+      border-bottom: 1px solid var(--frame-ink);
+      background: var(--canvas);
+      text-align: center;
+    }
+    .awards-band h3 {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .seals {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cert-seal {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--canvas);
+      border: 3px solid var(--frame-ink);
+      box-shadow: 2px 2px 0 #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.15;
+      text-transform: uppercase;
+      padding: 6px;
+    }
+    .cert-seal .seal-mid {
+      font-size: 10px;
+      margin: 2px 0;
+      border-top: 1px solid rgba(255,255,255,0.5);
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      padding: 2px 0;
+      width: 90%;
+    }
+    .cert-seal.gold {
+      background: var(--yellow-sticker);
+      color: var(--ink);
+    }
+    .cert-seal.olive {
+      background: var(--tint-olive);
+      color: var(--ink);
+    }
+
+    /* Catalog grid */
+    .catalog {
+      padding: 0;
+    }
+    .catalog-header {
+      font-family: "Arial Black", Helvetica, Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      padding: 24px 16px;
+      background: var(--tint-lime);
+      border-bottom: 1px solid var(--frame-ink);
+    }
+    .catalog-grid {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .catalog-row {
+      display: table-row;
+    }
+    .catalog-cell {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      border-bottom: 1px solid var(--frame-ink);
+      border-right: 1px solid var(--frame-ink);
+      padding: 12px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .catalog-cell:nth-child(2n) { border-right: none; }
+    .catalog-cell h4 {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .catalog-cell .year {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #666;
+      margin-bottom: 6px;
+    }
+    .catalog-cell a {
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-block;
+      background: var(--frame-ink);
+      color: var(--on-primary);
+      border: 1px solid var(--frame-ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      text-decoration: none;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--frame-ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      text-decoration: none;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    .footer-band {
+      background: var(--canvas);
+      border-top: 2px solid var(--frame-ink);
+      padding: 16px;
+      text-align: center;
+    }
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .footer-nav::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: #4a7c2c;
+      z-index: 0;
+    }
+    .footer-nav a {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0 16px;
+      background: var(--canvas);
+    }
+    .footer-nav .ico {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--frame-ink);
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 4px;
+      box-shadow: 1px 1px 0 #000;
+    }
+    .footer-legal {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+    .footer-legal a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+    .footer-compat {
+      font-size: 12px;
+      margin-top: 8px;
+      color: #333;
+    }
+    .footer-badges {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .footer-badge {
+      border: 1px solid var(--frame-ink);
+      padding: 4px 8px;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      background: #f5f5f5;
+      box-shadow: 1px 1px 0 #999;
+    }
+
+    /* Welcome intro */
+    .welcome {
+      padding: 16px;
+      border-bottom: 1px solid var(--frame-ink);
+      background: var(--canvas);
+    }
+    .welcome h2 {
+      font-family: "Arial Black", Helvetica, Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    .welcome p {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .page-frame { padding: 4px; }
+      .main-layout, .left-rail, .right-col {
+        display: block;
+        width: 100%;
+      }
+      .left-rail { border-right: none; border-bottom: 1px solid var(--frame-ink); }
+      .ribbon-body, .ribbon-copy, .ribbon-photo {
+        display: block;
+        width: 100%;
+      }
+      .ribbon-photo { text-align: left; padding-bottom: 12px; }
+      .catalog-cell {
+        display: block;
+        width: 100%;
+        border-right: none;
+      }
+      .section-eyebrow, .catalog-header { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <div class="page-inner">
+
+      <!-- Top banner -->
+      <header class="top-banner">
+        <div class="top-banner-text">
+          <h1>Browse The Archive. Online.</h1>
+          <p>Vintage software · Digital culture · Museum catalog 1990–2005</p>
+        </div>
+        <div class="top-banner-right">
+          <a href="#catalog" class="buy-sticker">VISIT <span class="purple">a</span> ARCHIVE</a>
+          <span class="phone-callout">1-800-PIXEL-99</span>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <!-- Left rail -->
+        <aside class="left-rail">
+          <div class="cta-block-red">
+            <strong>Welcome to PixelArchive</strong>
+            At PixelArchive, we'll help you find the right exhibit, browse the catalog, research the era, and reserve a guided tour of our digital culture collections.
+            <br><br>
+            <a href="#catalog">Start browsing &raquo;</a>
+          </div>
+          <nav class="icon-nav">
+            <div class="icon-nav-grid">
+              <a href="#catalog"><span class="ico">📦</span>Exhibits</a>
+              <a href="#awards"><span class="ico">🏆</span>Awards</a>
+              <a href="#os"><span class="ico">💾</span>OS Era</a>
+              <a href="#games"><span class="ico">🎮</span>Games</a>
+              <a href="#web"><span class="ico">🌐</span>Web 1.0</a>
+              <a href="#tools"><span class="ico">🔧</span>Tools</a>
+              <a href="#visit"><span class="ico">📍</span>Visit Us</a>
+              <a href="#about"><span class="ico">ℹ️</span>About</a>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- Right column -->
+        <main class="right-col">
+          <div class="welcome">
+            <h2>PixelArchive Museum Catalog</h2>
+            <p>
+              Preserving the software, interfaces, and digital artifacts that shaped personal computing culture from 1990 to 2005.
+              Browse our permanent collection of operating systems, creative tools, early web experiences, and classic games —
+              all catalogued for researchers, collectors, and the curious.
+            </p>
+            <p>
+              <a href="#catalog">Search the full catalog</a> ·
+              <a href="#visit">Plan your visit</a> ·
+              <a href="#about">About the museum</a>
+            </p>
+          </div>
+
+          <!-- OS exhibits -->
+          <div class="section-eyebrow eyebrow-olive" id="os">Operating Systems</div>
+
+          <div class="ribbon" id="exhibits">
+            <div class="new-sticker">NEW!</div>
+            <div class="ribbon-title">Windows 95 Launch Suite</div>
+            <div class="ribbon-body body-sage">
+              <div class="ribbon-copy">
+                <p>Complete 1995 retail box, Start Menu tutorial CD-ROM, and original Start Me Up campaign materials. Includes the infamous 4-disk install set and product key card.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #OS-1995-001</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#b3bd95">WIN95<br>BOX SET<br>★★★★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">Mac OS 8.5 — Platinum Era</div>
+            <div class="ribbon-body body-peach">
+              <div class="ribbon-copy">
+                <p>The last great classic Mac OS before OS X. Platinum appearance, Sherlock search, and the iconic smiling Mac. Restored Power Mac G3 tower on display.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #OS-1998-012</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#e6915d">MAC OS<br>8.5<br>PLATINUM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">BeOS R5 Personal Edition</div>
+            <div class="ribbon-body body-lime">
+              <div class="ribbon-copy">
+                <p>The media OS that almost was. Dual-pane Tracker, realtime audio, and that unforgettable blue desktop. Rare R5 PE CD in original sleeve.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #OS-2000-007</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#c0d4a7">BeOS<br>R5 PE<br>MEDIA</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Creative tools -->
+          <div class="section-eyebrow eyebrow-salmon" id="tools">Creative Tools</div>
+
+          <div class="ribbon">
+            <div class="new-sticker">NEW!</div>
+            <div class="ribbon-title">Photoshop 4.0 Big Box</div>
+            <div class="ribbon-body body-salmon">
+              <div class="ribbon-copy">
+                <p>Adobe Photoshop 4.0 retail big-box edition (1996). Freehand selection tools, Actions palette debut, and the legendary cardboard packaging collectors still hunt for.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #CR-1996-003</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#d77a7a">PS 4.0<br>BIG BOX<br>ADOBE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">Director 6 Multimedia Studio</div>
+            <div class="ribbon-body body-steel">
+              <div class="ribbon-copy">
+                <p>Macromedia Director 6 — the authoring tool behind countless CD-ROM experiences and Shockwave games. Lingo scripts and score timeline preserved.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #CR-1997-019</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#a5b8c0">DIR 6<br>MM STUDIO<br>LINGO</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Web 1.0 -->
+          <div class="section-eyebrow eyebrow-sky" id="web">Web 1.0 Artifacts</div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">Netscape Navigator 3.0 Gold</div>
+            <div class="ribbon-body body-sky">
+              <div class="ribbon-copy">
+                <p>The browser that defined the early web. Frames, Java applets, and that animated N logo. Gold edition with email and HTML composer included.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #WB-1996-001</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#9ab6c8">NETSCAPE<br>3.0 GOLD<br>N ★</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon">
+            <div class="new-sticker">NEW!</div>
+            <div class="ribbon-title">GeoCities Homestead Kit</div>
+            <div class="ribbon-body body-periwinkle">
+              <div class="ribbon-copy">
+                <p>Original GeoCities neighborhood signup materials, under-construction GIFs, visitor counters, and a reconstructed "SunsetStrip" homestead page — midis optional.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #WB-1998-044</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#8c9ae0">GEOCITIES<br>HOME<br>STEAD</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Games -->
+          <div class="section-eyebrow eyebrow-periwinkle" id="games">Classic Games</div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">Myst — Cyan Big Box</div>
+            <div class="ribbon-body body-sage">
+              <div class="ribbon-copy">
+                <p>The 1993 CD-ROM phenomenon. Cyan's Myst in original big-box packaging with linen manual, map of Myst Island, and Age journal inserts.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #GM-1993-001</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#b3bd95">MYST<br>CYAN<br>1993</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ribbon">
+            <div class="ribbon-title">Doom Shareware Floppy</div>
+            <div class="ribbon-body body-peach">
+              <div class="ribbon-copy">
+                <p>id Software's 1993 shareware episode on 3.5" floppy. The disk that launched a thousand LAN parties. Original BBS distribution packaging.</p>
+                <p><a href="#">View exhibit details</a> · Catalog #GM-1993-008</p>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#e6915d">DOOM<br>SHARE<br>WARE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Awards -->
+          <div class="awards-band" id="awards">
+            <h3>Museum Accolades &amp; Seals of Quality</h3>
+            <div class="seals">
+              <div class="cert-seal">
+                <span>Digital</span>
+                <span class="seal-mid">HERITAGE</span>
+                <span>Award 2024</span>
+              </div>
+              <div class="cert-seal gold">
+                <span>Best</span>
+                <span class="seal-mid">ARCHIVE</span>
+                <span>Culture Org</span>
+              </div>
+              <div class="cert-seal olive">
+                <span>Readers'</span>
+                <span class="seal-mid">CHOICE</span>
+                <span>Museum ★</span>
+              </div>
+              <div class="cert-seal">
+                <span>Preserved</span>
+                <span class="seal-mid">12,000+</span>
+                <span>Artifacts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catalog grid -->
+          <div class="catalog" id="catalog">
+            <div class="catalog-header">Full Catalog Index</div>
+            <div class="catalog-grid">
+              <div class="catalog-row">
+                <div class="catalog-cell" style="background:var(--tint-sage)">
+                  <h4>HyperCard Stacks</h4>
+                  <div class="year">1987–2004 · 340 items</div>
+                  <p>Interactive stacks, educational titles, and the original HyperTalk sample library.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+                <div class="catalog-cell" style="background:var(--tint-salmon)">
+                  <h4>Early MP3 Players</h4>
+                  <div class="year">1998–2003 · 48 devices</div>
+                  <p>Diamond Rio, Creative NOMAD, and pre-iPod portable audio hardware.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+              </div>
+              <div class="catalog-row">
+                <div class="catalog-cell" style="background:var(--tint-sky)">
+                  <h4>BBS Software</h4>
+                  <div class="year">1990–1998 · 120 packages</div>
+                  <p>WWIV, Wildcat!, and PCBoard systems with original modem scripts.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+                <div class="catalog-cell" style="background:var(--tint-lime)">
+                  <h4>Desktop Themes</h4>
+                  <div class="year">1995–2001 · 890 sets</div>
+                  <p>Plus! packs, WindowBlinds skins, and hand-drawn icon libraries.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+              </div>
+              <div class="catalog-row">
+                <div class="catalog-cell" style="background:var(--tint-peach)">
+                  <h4>MIDI Sound Banks</h4>
+                  <div class="year">1992–1999 · 210 banks</div>
+                  <p>Sound Blaster GM banks, Roland SC-55 patches, and tracker modules.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+                <div class="catalog-cell" style="background:var(--tint-periwinkle)">
+                  <h4>Web Design Books</h4>
+                  <div class="year">1996–2002 · 75 titles</div>
+                  <p>HTML for Dummies, Creating Killer Web Sites, and Dreamweaver manuals.</p>
+                  <a href="#">Browse &raquo;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visit CTA -->
+          <div class="ribbon" id="visit">
+            <div class="ribbon-title">Plan Your Visit</div>
+            <div class="ribbon-body body-steel">
+              <div class="ribbon-copy">
+                <p><strong style="font-family:Helvetica,Arial,sans-serif">PixelArchive Museum</strong> — Open Tue–Sun, 10am–6pm. Free admission for students and members. Group tours available by appointment.</p>
+                <p>1204 Silicon Boulevard, Suite 95 · Archive City, CA 94043</p>
+                <a href="#" class="btn-primary">Reserve a Tour</a>
+                &nbsp;
+                <a href="#" class="btn-secondary">Membership Info</a>
+              </div>
+              <div class="ribbon-photo">
+                <div class="photo-box" style="background:#a5b8c0">MAP<br>HOURS<br>TICKETS</div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer-band" id="about">
+        <nav class="footer-nav">
+          <a href="#"><span class="ico">🔍</span>Find</a>
+          <a href="#"><span class="ico">🏠</span>Home</a>
+          <a href="#catalog"><span class="ico">📦</span>Catalog</a>
+          <a href="#visit"><span class="ico">🎫</span>Visit</a>
+        </nav>
+        <div class="footer-legal">
+          <a href="#">Copyright</a> &copy; 2026 PixelArchive Museum.
+          <a href="#">(Terms of Use)</a>
+        </div>
+        <p class="footer-compat">This site is best viewed with browser versions 3.0 and higher. 800&times;600 recommended.</p>
+        <div class="footer-badges">
+          <span class="footer-badge">HTML 3.2</span>
+          <span class="footer-badge">Best Viewed 800&times;600</span>
+          <span class="footer-badge">No Frames Required</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>

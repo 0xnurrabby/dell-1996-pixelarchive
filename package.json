@@ -1,0 +1,7 @@
+{
+  "name": "site-2",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve . -l 3002"
+  }
+}
